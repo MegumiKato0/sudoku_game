@@ -125,6 +125,88 @@ def validate_move():
     })
 
 
+@app.route('/api/solve_puzzle', methods=['POST'])
+def solve_puzzle():
+    """求解数独谜题"""
+    import copy
+    import time
+    
+    data = request.get_json()
+    board = data.get('board')
+    
+    if not board:
+        return jsonify({
+            'success': False,
+            'message': '无效的棋盘数据'
+        })
+    
+    # 复制棋盘以避免修改原始数据
+    board_copy = copy.deepcopy(board)
+    
+    # 记录开始时间
+    start_time = time.time()
+    
+    # 尝试求解
+    if game.solve_sudoku(board_copy):
+        solve_time = time.time() - start_time
+        return jsonify({
+            'success': True,
+            'solution': board_copy,
+            'solve_time': round(solve_time * 1000, 2)  # 毫秒
+        })
+    else:
+        return jsonify({
+            'success': False,
+            'message': '此谜题无解'
+        })
+
+
+@app.route('/api/validate_puzzle', methods=['POST'])
+def validate_puzzle():
+    """验证谜题是否可解"""
+    import copy
+    
+    data = request.get_json()
+    board = data.get('board')
+    
+    if not board:
+        return jsonify({
+            'success': False,
+            'message': '无效的棋盘数据'
+        })
+    
+    # 检查当前棋盘是否有冲突
+    has_conflict = False
+    for i in range(9):
+        for j in range(9):
+            if board[i][j] != 0:
+                num = board[i][j]
+                board[i][j] = 0  # 临时清空
+                if not game.is_valid(board, i, j, num):
+                    has_conflict = True
+                    break
+                board[i][j] = num  # 恢复
+        if has_conflict:
+            break
+    
+    if has_conflict:
+        return jsonify({
+            'success': False,
+            'is_valid': False,
+            'message': '当前谜题存在冲突，无法求解'
+        })
+    
+    # 尝试求解以验证是否有解
+    board_copy = copy.deepcopy(board)
+    is_solvable = game.solve_sudoku(board_copy)
+    
+    return jsonify({
+        'success': True,
+        'is_valid': is_solvable,
+        'message': '此谜题有解' if is_solvable else '此谜题无解'
+    })
+
+
 if __name__ == '__main__':
     # 开发模式
     app.run(debug=True, host='127.0.0.1', port=5000)

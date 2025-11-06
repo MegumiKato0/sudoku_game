@@ -7,8 +7,89 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+    <!-- 侧边栏求解器 -->
+    <div id="solver-sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2>🔧 求解器</h2>
+            <button id="closeSidebar" class="close-btn">&times;</button>
+        </div>
+        
+        <div class="sidebar-content">
+            <div class="solver-info">
+                <p>使用智能算法自动求解数独谜题</p>
+            </div>
+            
+            <div class="solver-options">
+                <h3>求解选项</h3>
+                <div class="option-group">
+                    <label>
+                        <input type="radio" name="solveMode" value="instant" checked>
+                        <span>瞬间求解</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="solveMode" value="step">
+                        <span>逐步求解</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="solveMode" value="animated">
+                        <span>动画求解</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="solver-actions">
+                <button id="solvePuzzle" class="btn btn-solver">
+                    <span class="btn-icon">🧩</span>
+                    开始求解
+                </button>
+                <button id="validatePuzzle" class="btn btn-validate">
+                    <span class="btn-icon">✓</span>
+                    验证可解性
+                </button>
+                <button id="clearPuzzle" class="btn btn-clear">
+                    <span class="btn-icon">🗑</span>
+                    清空填写
+                </button>
+            </div>
+            
+            <div class="solver-stats">
+                <h3>统计信息</h3>
+                <div class="stat-item">
+                    <span>已填格子：</span>
+                    <span id="filledCells">0 / 81</span>
+                </div>
+                <div class="stat-item">
+                    <span>空白格子：</span>
+                    <span id="emptyCells">81</span>
+                </div>
+                <div class="stat-item">
+                    <span>求解用时：</span>
+                    <span id="solveTime">-</span>
+                </div>
+            </div>
+            
+            <div class="solver-help">
+                <details>
+                    <summary>💡 使用提示</summary>
+                    <ul>
+                        <li>瞬间求解：立即显示完整答案</li>
+                        <li>逐步求解：每秒填充一个格子</li>
+                        <li>动画求解：快速动画展示求解过程</li>
+                        <li>验证可解性：检查当前谜题是否有解</li>
+                    </ul>
+                </details>
+            </div>
+        </div>
+    </div>
+
     <div class="container">
-        <h1>数独游戏</h1>
+        <div class="header-with-menu">
+            <h1>数独游戏</h1>
+            <button id="openSidebar" class="menu-btn" title="打开求解器">
+                <span>🔧</span>
+                求解器
+            </button>
+        </div>
         
         <div class="controls">
             <div class="difficulty-selector">
@@ -35,8 +116,25 @@
         
         <div id="sudoku-board"></div>
         
+        <!-- 数字选择面板 -->
+        <div class="number-panel">
+            <button class="number-btn" onclick="fillNumber(1)">1</button>
+            <button class="number-btn" onclick="fillNumber(2)">2</button>
+            <button class="number-btn" onclick="fillNumber(3)">3</button>
+            <button class="number-btn" onclick="fillNumber(4)">4</button>
+            <button class="number-btn" onclick="fillNumber(5)">5</button>
+            <button class="number-btn" onclick="fillNumber(6)">6</button>
+            <button class="number-btn" onclick="fillNumber(7)">7</button>
+            <button class="number-btn" onclick="fillNumber(8)">8</button>
+            <button class="number-btn" onclick="fillNumber(9)">9</button>
+            <button class="number-btn clear-btn" onclick="clearCurrentCell()">✖</button>
+        </div>
+        
         <div id="message" class="message"></div>
     </div>
+    
+    <!-- 遮罩层 -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
     
     <script src="{{ url_for('static', filename='game.js') }}"></script>
 </body>
