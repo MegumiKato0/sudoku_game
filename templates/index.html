@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数独游戏</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>数独游戏</h1>
+        
+        <div class="controls">
+            <div class="difficulty-selector">
+                <label for="difficulty">难度：</label>
+                <select id="difficulty">
+                    <option value="easy">简单</option>
+                    <option value="medium" selected>中等</option>
+                    <option value="hard">困难</option>
+                </select>
+            </div>
+            
+            <div class="buttons">
+                <button id="newGame" class="btn btn-primary">新游戏</button>
+                <button id="checkSolution" class="btn btn-success">检查答案</button>
+                <button id="getHint" class="btn btn-info">提示</button>
+                <button id="showSolution" class="btn btn-warning">显示答案</button>
+            </div>
+        </div>
+        
+        <div class="timer">
+            <span>用时：</span>
+            <span id="timer">00:00</span>
+        </div>
+        
+        <div id="sudoku-board"></div>
+        
+        <div id="message" class="message"></div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='game.js') }}"></script>
+</body>
+</html>
+
